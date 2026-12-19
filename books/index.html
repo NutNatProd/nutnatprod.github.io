@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Daftar Buku — NutNat</title>
+		<style>
+			:root {
+				--bg: #faf7f2;
+				--surface: #fffdf9;
+				--cover-bg: #efe9de;
+				--text: #262422;
+				--muted: #6e685f;
+				--accent: #7c4d32;
+				--border: #e3ddd3;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				padding: 3rem 1.25rem 4rem;
+				background-color: var(--bg);
+				color: var(--text);
+				font-family: Georgia, "Times New Roman", serif;
+				line-height: 1.65;
+			}
+
+			.container {
+				max-width: 64rem;
+				margin: 0 auto;
+			}
+
+			.top-bar {
+				margin-bottom: 2rem;
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.95rem;
+			}
+
+			.back-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				color: var(--muted);
+				text-decoration: none;
+			}
+
+			.back-link:hover {
+				color: var(--text);
+			}
+
+			.page-header {
+				margin-bottom: 2.5rem;
+				padding-bottom: 1.25rem;
+				border-bottom: 1px solid var(--border);
+			}
+
+			.page-title {
+				margin: 0 0 0.4rem;
+				font-size: 2.25rem;
+				font-weight: normal;
+			}
+
+			.page-subtitle {
+				margin: 0;
+				color: var(--muted);
+				font-size: 1.1rem;
+			}
+
+			.book-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+				gap: 1.75rem;
+			}
+
+			.book-card {
+				display: flex;
+				flex-direction: column;
+				background-color: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				overflow: hidden;
+				text-decoration: none;
+				color: inherit;
+				transition:
+					transform 0.2s ease,
+					border-color 0.2s ease,
+					box-shadow 0.2s ease;
+			}
+
+			.book-card:hover {
+				transform: translateY(-3px);
+				border-color: #c8beae;
+				box-shadow: 0 8px 20px rgba(38, 36, 34, 0.05);
+			}
+
+			.book-cover-wrap {
+				aspect-ratio: 3 / 4;
+				width: 100%;
+				background-color: var(--cover-bg);
+				border-bottom: 1px solid var(--border);
+				overflow: hidden;
+			}
+
+			.book-cover {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			/* Sembunyikan ikon gambar rusak saat file belum diunggah */
+			.book-cover[src=""],
+			.book-cover:not([src]) {
+				display: none;
+			}
+
+			.book-body {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+				flex: 1;
+				padding: 1.35rem 1.5rem 1.5rem;
+			}
+
+			.book-tag {
+				display: inline-block;
+				margin-bottom: 0.65rem;
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.78rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+
+			.book-title {
+				margin: 0 0 0.55rem;
+				font-size: 1.35rem;
+				line-height: 1.3;
+				font-weight: normal;
+			}
+
+			.book-desc {
+				margin: 0 0 1.35rem;
+				font-size: 0.98rem;
+				color: var(--muted);
+				line-height: 1.65;
+			}
+
+			.book-meta {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding-top: 0.95rem;
+				border-top: 1px solid var(--border);
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.88rem;
+				color: var(--muted);
+			}
+
+			.book-cta {
+				display: inline-flex;
+				align-items: center;
+				gap: 4px;
+				color: var(--accent);
+				font-weight: 500;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="top-bar">
+				<a href="../" class="back-link"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						width="20"
+						height="20"
+						color="currentColor"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round">
+						<path d="M4 6L4 18"></path>
+						<path d="M8.00012 12.0005L20.0001 12.0005" stroke-linejoin="round"></path>
+						<path
+							d="M12 8C12 8 8.00001 10.946 8 12C7.99999 13.0541 12 16 12 16"
+							stroke-linejoin="round"></path>
+					</svg>
+					Kembali ke NutNat</a
+				>
+			</div>
+
+			<header class="page-header">
+				<h1 class="page-title">Buku Tersedia</h1>
+				<p class="page-subtitle">Pilih judul yang sesuai dengan suasana hatimu hari ini.</p>
+			</header>
+
+			<section class="book-grid" aria-label="Grid buku">
+				<a href="./diary-gisellyn/" class="book-card">
+					<div class="book-cover-wrap">
+						<img
+							src="./diary-gisellyn/cover.webp"
+							alt="Sampul buku Diary Gisellyn"
+							class="book-cover"
+							loading="lazy" />
+					</div>
+					<div class="book-body">
+						<div>
+							<span class="book-tag">Psikologis · Slice of Life</span>
+							<h2 class="book-title">Diary Gisellyn</h2>
+							<p class="book-desc">
+								Kehidupan biasa seorang siswi kelas dua belas SMA tiba-tiba terputus
+								saat pintu taksi terkunci dan gelap menutup seluruh arah pulang.
+								Tanpa penunjuk waktu, tanpa suara yang menjawab, dan dengan gerak
+								yang serba terbatas di ruang lembap, Gisellyn menggoreskan pena di
+								atas kertas—bukan demi pelarian, melainkan untuk menjaga sisa
+								kesadaran di tengah ketiadaan alasan yang menyiksa.
+							</p>
+						</div>
+						<div class="book-meta">
+							<span>6 Bab</span>
+							<span class="book-cta"
+								>Lihat bab
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									viewBox="0 0 24 24"
+									width="20"
+									height="20"
+									color="currentColor"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round">
+									<path d="M20.0001 18L20.0001 6"></path>
+									<path
+										d="M16.0001 11.9995L4.00012 11.9995"
+										stroke-linejoin="round"></path>
+									<path
+										d="M12.0002 8C12.0002 8 16.0001 10.946 16.0001 12C16.0001 13.0541 12.0001 16 12.0001 16"
+										stroke-linejoin="round"></path></svg
+							></span>
+						</div>
+					</div>
+				</a>
+			</section>
+		</div>
+	</body>
+</html>
