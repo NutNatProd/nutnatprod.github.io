@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Daftar Bab — Diary Gisellyn</title>
+		<style>
+			:root {
+				--bg: #faf7f2;
+				--surface: #fffdf9;
+				--text: #262422;
+				--muted: #6e685f;
+				--accent: #7c4d32;
+				--border: #e3ddd3;
+				--hover-bg: #f6f1e7;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				padding: 3rem 1.25rem 4rem;
+				background-color: var(--bg);
+				color: var(--text);
+				font-family: Georgia, "Times New Roman", serif;
+				line-height: 1.7;
+			}
+
+			.container {
+				max-width: 44rem;
+				margin: 0 auto;
+			}
+
+			.top-bar {
+				margin-bottom: 2rem;
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.95rem;
+			}
+
+			.back-link {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				color: var(--muted);
+				text-decoration: none;
+			}
+
+			.back-link:hover {
+				color: var(--text);
+			}
+
+			.book-header {
+				display: grid;
+				grid-template-rows: auto auto auto;
+				grid-template-columns: auto auto;
+				column-gap: 1.2rem;
+				margin-bottom: 2.5rem;
+				padding-bottom: 1.5rem;
+				border-bottom: 1px solid var(--border);
+			}
+
+			.book-cover-wrap {
+				grid-column: 1/2;
+				grid-row: 1/4;
+				aspect-ratio: 3 / 4;
+				width: 150px;
+				border-bottom: 1px solid var(--border);
+				border-radius: 8px;
+				overflow: hidden;
+			}
+
+			.book-cover {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.book-label {
+				grid-column: 2/3;
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.85rem;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: var(--accent);
+			}
+
+			.book-title {
+				grid-column: 2/3;
+				margin: 0.35rem 0 0.6rem;
+				font-size: 2.25rem;
+				font-weight: normal;
+				line-height: 1.25;
+			}
+
+			.book-synopsis {
+				grid-column: 2/3;
+				margin: 0;
+				color: var(--muted);
+				font-size: 1.1rem;
+			}
+
+			.chapter-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.9rem;
+			}
+
+			.chapter-link {
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 1rem;
+				padding: 1.15rem 1.35rem;
+				background-color: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				text-decoration: none;
+				color: inherit;
+				transition:
+					background-color 0.2s ease,
+					border-color 0.2s ease;
+			}
+
+			.chapter-link:hover {
+				background-color: var(--hover-bg);
+				border-color: #cfc4b3;
+			}
+
+			.chapter-num {
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.9rem;
+				color: var(--accent);
+				margin-right: 0.65rem;
+				font-weight: 500;
+			}
+
+			.chapter-name {
+				font-size: 1.2rem;
+			}
+
+			.chapter-summary {
+				display: block;
+				margin-top: 0.3rem;
+				font-size: 0.98rem;
+				color: var(--muted);
+			}
+
+			.chapter-meta {
+				flex-shrink: 0;
+				font-family:
+					system-ui,
+					-apple-system,
+					sans-serif;
+				font-size: 0.88rem;
+				color: var(--muted);
+			}
+
+			@media (max-width: 560px) {
+				.chapter-link {
+					flex-direction: column;
+					gap: 0.4rem;
+				}
+
+				.book-header {
+					grid-template-rows: auto auto auto auto;
+					grid-template-columns: auto;
+				}
+
+				.book-cover-wrap {
+					grid-row: 2/3;
+					margin: 1rem 0 0.35rem;
+					width: 100%;
+					border-radius: 12px;
+				}
+
+				.book-label {
+					grid-column: 1/2;
+					grid-row: 1/2;
+				}
+
+				.book-title {
+					grid-column: 1/2;
+					grid-row: 3/4;
+				}
+
+				.book-synopsis {
+					grid-column: 1/2;
+					grid-row: 4/5;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="top-bar">
+				<a href="../" class="back-link"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						width="20"
+						height="20"
+						color="currentColor"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round">
+						<path d="M4 6L4 18"></path>
+						<path d="M8.00012 12.0005L20.0001 12.0005" stroke-linejoin="round"></path>
+						<path
+							d="M12 8C12 8 8.00001 10.946 8 12C7.99999 13.0541 12 16 12 16"
+							stroke-linejoin="round"></path>
+					</svg>
+					Kembali ke Daftar Buku</a
+				>
+			</div>
+
+			<header class="book-header">
+				<div class="book-cover-wrap">
+					<img
+						src="./cover.webp"
+						alt="Sampul buku Diary Gisellyn"
+						class="book-cover"
+						loading="lazy" />
+				</div>
+				<div class="book-label">Daftar Bab</div>
+				<h1 class="book-title">Diary Gisellyn</h1>
+				<p class="book-synopsis">
+					Enam bab tentang kehidupan biasa seorang siswi kelas dua belas SMA tiba-tiba
+					terputus saat pintu taksi terkunci dan gelap menutup seluruh arah pulang. Tanpa
+					penunjuk waktu, tanpa suara yang menjawab, dan dengan gerak yang serba terbatas
+					di ruang lembap, Gisellyn menggoreskan pena di atas kertas—bukan demi pelarian,
+					melainkan untuk menjaga sisa kesadaran di tengah ketiadaan alasan yang menyiksa.
+				</p>
+			</header>
+
+			<ul class="chapter-list">
+				<li>
+					<a href="./bab-1-simulasi-yang-menjadi-nyata.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 1</span>
+							<span class="chapter-name">Simulasi yang Menjadi Nyata</span>
+							<span class="chapter-summary"
+								>Keseharian biasa seorang siswi SMA yang tiba-tiba berbenturan
+								dengan kenyataan yang dulu hanya ia kenal sebagai latihan dan
+								perdebatan.</span
+							>
+						</div>
+						<span class="chapter-meta">5 mnt</span>
+					</a>
+				</li>
+
+				<li>
+					<a href="./bab-2-jam-mati-di-ruang-lembap.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 2</span>
+							<span class="chapter-name">Jam Mati di Ruang Lembap</span>
+							<span class="chapter-summary"
+								>Ketika waktu kehilangan batas dan teriakan tak berbalas, kesunyian
+								serta perubahan ruang perlahan menguji kewarasan dan ketahanan
+								tubuh.</span
+							>
+						</div>
+						<span class="chapter-meta">5 mnt</span>
+					</a>
+				</li>
+
+				<li>
+					<a href="./bab-3-road-to-nowhere.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 3</span>
+							<span class="chapter-name">Road to Nowhere</span>
+							<span class="chapter-summary"
+								>Dari hari biasa yang penuh rencana masa depan, satu keputusan
+								sederhana di akhir hari mengantar pada titik balik yang merenggut
+								segalanya.</span
+							>
+						</div>
+						<span class="chapter-meta">4 mnt</span>
+					</a>
+				</li>
+
+				<li>
+					<a href="./bab-4-lupakan.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 4</span>
+							<span class="chapter-name">Lupakan</span>
+							<span class="chapter-summary"
+								>Hal-hal yang dulu terasa mustahil perlahan berubah menjadi
+								rutinitas dingin demi sekadar bertahan.</span
+							>
+						</div>
+						<span class="chapter-meta">5 mnt</span>
+					</a>
+				</li>
+
+				<li>
+					<a href="./bab-5-pajangan-hidup-dan-lembaran-buta.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 5</span>
+							<span class="chapter-name">Pajangan Hidup dan Lembaran Buta</span>
+							<span class="chapter-summary"
+								>Di tengah sunyi tanpa jawaban, selembar kertas pun menjadi ruang
+								pelarian terakhir dalam hampa.</span
+							>
+						</div>
+						<span class="chapter-meta">5 mnt</span>
+					</a>
+				</li>
+
+				<li>
+					<a href="./bab-6-besok.html" class="chapter-link">
+						<div>
+							<span class="chapter-num">Bab 6</span>
+							<span class="chapter-name">Besok</span>
+							<span class="chapter-summary"
+								>Saat alasan jauh lebih berarti daripada durasi, batas fisik dan
+								lelah mulai mengambil alih diri.</span
+							>
+						</div>
+						<span class="chapter-meta">5 mnt</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</body>
+</html>
