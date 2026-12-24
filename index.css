@@ -126,6 +126,10 @@ body {
     margin: 0 0 1.55rem;
 }
 
+.text-right {
+    text-align: right;
+}
+
 .scene-break {
     text-align: center;
     color: var(--muted);
